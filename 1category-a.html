@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>カテゴリーA</title>
+
+<style>
+/* ===== 共通 ===== */
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+  background: #f5f5f5;
+}
+
+/* ===== 戻るボタン（左上固定） ===== */
+.back-btn {
+  position: fixed;
+  top: calc(env(safe-area-inset-top) + 12px);
+  left: calc(env(safe-area-inset-left) + 12px);
+  z-index: 1000;
+
+  padding: 8px 14px;
+  font-size: 16px;
+  font-weight: bold;
+
+  background: #ffffff;
+  color: #007aff;
+  border: 2px solid #007aff;
+  border-radius: 20px;
+
+  touch-action: manipulation;
+}
+
+.back-btn:active {
+  transform: scale(0.95);
+}
+
+/* ===== タイトル ===== */
+h1 {
+  text-align: center;
+  padding: 20px 16px 10px;
+  margin: 0;
+}
+
+/* ===== 検索 ===== */
+.search-area {
+  padding: 0 16px 12px;
+}
+
+.search-area input {
+  width: 100%;
+  height: 44px;
+  font-size: 16px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+}
+
+/* ===== カード一覧 ===== */
+.list {
+  display: grid;
+  gap: 16px;
+  padding: 16px;
+}
+
+/* ===== カード ===== */
+.card {
+  display: flex;
+  gap: 12px;
+  background: #ffffff;
+  padding: 12px;
+  border-radius: 14px;
+  text-decoration: none;
+  color: #000;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.card:active {
+  transform: scale(0.97);
+}
+
+.card img {
+  width: 120px;
+  height: 120px;
+  border-radius: 12px;
+  object-fit: cover;
+}
+
+.text {
+  flex: 1;
+}
+
+.title {
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.subtitle {
+  font-size: 14px;
+  color: #666;
+}
+
+.desc {
+  font-size: 14px;
+  margin-top: 6px;
+  line-height: 1.4;
+}
+</style>
+</head>
+
+<body>
+
+<!-- 戻るボタン -->
+<button class="back-btn" onclick="history.back()">← 戻る</button>
+
+<h1>名鑑</h1>
+
+<!-- 検索ボックス -->
+<div class="search-area">
+  <input
+    type="text"
+    id="searchInput"
+    placeholder="検索..."
+    oninput="filterCards()"
+  >
+</div>
+
+<!-- カード一覧 -->
+<div class="list">
+
+  <a href="aise-mina.html" class="card"
+     data-search="藍瀬ミナ あいせみな C">
+    <img src="images/aise-mina.jpg" alt="">
+    <div class="text">
+      <div class="title">藍瀬ミナ</div>
+      <div class="subtitle">あいせ　みな</div>
+      <div class="desc">C</div>
+    </div>
+  </a>
+
+  <a href="an-koko.html" class="card"
+     data-search="杏ここ　あんここ F">
+    <img src="images/an-koko.jpg" alt="">
+    <div class="text">
+      <div class="title">杏ここ</div>
+      <div class="subtitle">あん　ここ</div>
+      <div class="desc">F</div>
+    </div>
+  </a>
+
+  <a href="aozora-hikari.html" class="card"
+     data-search="青空ひかり　あおぞらひかり D">
+    <img src="images/aozora-hikari.jpg" alt="">
+    <div class="text">
+      <div class="title">青空ひかり</div>
+      <div class="subtitle">あおぞら　ひかり</div>
+      <div class="desc">D</div>
+    </div>
+  </a>
+
+  <a href="arai-rima.html" class="card"
+     data-search="新井リマ　あらいりま F">
+    <img src="images/arai-rima.jpg" alt="">
+    <div class="text">
+      <div class="title">新井リマ</div>
+      <div class="subtitle">あらい　りま</div>
+      <div class="desc">F</div>
+    </div>
+  </a>
+
+  <a href="arakawa-sora.html" class="card"
+     data-search="新川空　あらかわそら F">
+    <img src="images/arakawa-sora.jpg" alt="">
+    <div class="text">
+      <div class="title">新川空</div>
+      <div class="subtitle">あらかわ　そら</div>
+      <div class="desc">F</div>
+    </div>
+  </a>
+
+  <a href="araki-noa.html" class="card"
+     data-search="新木希空　あらきのあ E">
+    <img src="images/araki-noa.jpg" alt="">
+    <div class="text">
+      <div class="title">新木希空</div>
+      <div class="subtitle">あらき　のあ</div>
+      <div class="desc">E</div>
+    </div>
+  </a>
+
+  <a href="asano-kokoro.html" class="card"
+     data-search="浅野こころ　歌野こころ　あさのこころ E">
+    <img src="images/asano-kokoro.jpg" alt="">
+    <div class="text">
+      <div class="title">浅野こころ</div>
+      <div class="subtitle">あさの　こころ</div>
+      <div class="desc">E</div>
+    </div>
+  </a>
+
+  <a href="atomi-shuri.html" class="card"
+     data-search="跡美しゅり　あとみしゅり B">
+    <img src="images/atomi-shuri.jpg" alt="">
+    <div class="text">
+      <div class="title">跡美しゅり</div>
+      <div class="subtitle">あとみ　しゅり</div>
+      <div class="desc">B</div>
+    </div>
+  </a>
+
+  <a href="fujita-yuzu.html" class="card"
+     data-search="藤田ゆず　藤田こずえ　ふじたゆず ｶｯﾌﾟC">
+    <img src="images/fujita-yuzu.jpg" alt="">
+    <div class="text">
+      <div class="title">藤田ゆず</div>
+      <div class="subtitle">ふじた　ゆず</div>
+      <div class="desc">C</div>
+    </div>
+  </a>
+
+  <a href="furukawa-honoka.html" class="card"
+     data-search="古乃ほのか　古川ほのか　ふるのほのか C">
+    <img src="images/furukawa-honoka.jpg" alt="">
+    <div class="text">
+      <div class="title">古乃ほのか</div>
+      <div class="subtitle">ふるの　ほのか</div>
+      <div class="desc">C</div>
+    </div>
+  </a>
+
+  <a href="hashimoto-riko.html" class="card"
+     data-search="橋本りこ　はしもとりこ E">
+    <img src="images/hashimoto-riko.jpg" alt="">
+    <div class="text">
+      <div class="title">橋本りこ</div>
+      <div class="subtitle">はしもと　りこ</div>
+      <div class="desc">E</div>
+    </div>
+  </a>
+
+  <a href="himekawa-yuuna.html" class="card"
+     data-search="姫川ゆうな　三井ゆり 月城らん ひめかわゆうな D">
+    <img src="images/himekawa-yuuna.jpg" alt="">
+    <div class="text">
+      <div class="title">姫川ゆうな</div>
+      <div class="subtitle">ひめかわ　ゆうな</div>
+      <div class="desc">D</div>
+    </div>
+  </a>
+
+  <a href="hinata-natsu.html" class="card"
+     data-search="日向なつ　ひなたなつ E">
+    <img src="images/hinata-natsu.jpg" alt="">
+    <div class="text">
+      <div class="title">ひなたなつ</div>
+      <div class="subtitle">ひな　たなつ</div>
+      <div class="desc">E</div>
+    </div>
+  </a>
+
+  <a href="hoshimiya-koto.html" class="card"
+     data-search="星宮こと　ほしみやこと F">
+    <img src="images/hoshimiya-koto.jpg" alt="">
+    <div class="text">
+      <div class="title">星宮こと</div>
+      <div class="subtitle">ほしみや　こと</div>
+      <div class="desc">F</div>
+    </div>
+  </a>
+
+  <a href="ichii-yuuka.html" class="card"
+     data-search="市井結夏　いちいゆうか B">
+    <img src="images/ichii-yuuka.jpg" alt="">
+    <div class="text">
+      <div class="title">市井結夏</div>
+      <div class="subtitle">いちい　ゆうか</div>
+      <div class="desc">B</div>
+    </div>
+  </a>
+
+  <a href="ichimiya-rui.html" class="card"
+     data-search="一宮るい　いちみやるい E">
+    <img src="images/ichimiya-rui.jpg" alt="">
+    <div class="text">
+      <div class="title">一宮るい</div>
+      <div class="subtitle">いちみや　るい</div>
+      <div class="desc">E</div>
+    </div>
+  </a>
+
+  <a href="iori-hinano.html" class="card"
+     data-search="伊織ひなの　いおりひなの C">
+    <img src="images/iori-hinano.jpg" alt="">
+    <div class="text">
+      <div class="title">伊織ひなの</div>
+      <div class="subtitle">いおり　ひなの</div>
+      <div class="desc">C</div>
+    </div>
+  </a>
+
+  <a href="ishihara-nozomi.html" class="card"
+     data-search="石原希望　いしはらのぞみ F">
+    <img src="images/ishihara-nozomi.jpg" alt="">
+    <div class="text">
+      <div class="title">石原希望</div>
+      <div class="subtitle">いしはら　のぞみ</div>
+      <div class="desc">F</div>
+    </div>
+  </a>
+
+  <a href="ishikawa-mio.html" class="card"
+     data-search="石川澪　いしかわみお B">
+    <img src="images/ishikawa-mio.jpg" alt="">
+    <div class="text">
+      <div class="title">石川澪</div>
+      <div class="subtitle">いしかわ　みお</div>
+      <div class="desc">B</div>
+    </div>
+  </a>
+
+  <a href="izumi-rion.html" class="card"
+     data-search="泉りおん　いずみりおん C">
+    <img src="images/izumi-rion.jpg" alt="">
+    <div class="text">
+      <div class="title">泉りおん</div>
+      <div class="subtitle">いずみ　りおん</div>
+      <div class="desc">C</div>
+    </div>
+  </a>
+
+  <a href="kamiki-aya.html" class="card"
+     data-search="神木彩　かみきあや G">
+    <img src="images/kamiki-aya.jpg" alt="">
+    <div class="text">
+      <div class="title">神木彩</div>
+      <div class="subtitle">かみき　あや</div>
+      <div class="desc">G</div>
+    </div>
+  </a>
+
+  <a href="kamiki-ran.html" class="card"
+     data-search="神木蘭　かみきらん E">
+    <img src="images/kamiki-ran.jpg" alt="">
+    <div class="text">
+      <div class="title">神木蘭</div>
+      <div class="subtitle">かみき　らん</div>
+      <div class="desc">E</div>
+    </div>
+  </a>
+
+  <a href="kanade-kanon.html" class="card"
+     data-search="奏音かのん　かなでかのん D">
+    <img src="images/kanade-kanon.jpg" alt="">
+    <div class="text">
+      <div class="title">奏音かのん</div>
+      <div class="subtitle">かなで　かのん</div>
+      <div class="desc">D</div>
+    </div>
+  </a>
+
+  <a href="kanon-urara.html" class="card"
+     data-search="花音うらら　かのんうらら D">
+    <img src="images/kanon-urara.jpg" alt="">
+    <div class="text">
+      <div class="title">花音うらら</div>
+      <div class="subtitle">かのん　うらら</div>
+      <div class="desc">D</div>
+    </div>
+  </a>
+
+  <a href="kashiwagi-konatsu.html" class="card"
+     data-search="柏木こなつ　かしわぎこなつ F">
+    <img src="images/kashiwagi-konatsu.jpg" alt="">
+    <div class="text">
+      <div class="title">柏木こなつ</div>
+      <div class="subtitle">かしわぎ　こなつ</div>
+      <div class="desc">F</div>
+    </div>
+  </a>
+
+  <a href="kawakita-saika.html" class="card"
+     data-search="河北彩花　かわきたさいか E">
+    <img src="images/kawakita-saika.jpg" alt="">
+    <div class="text">
+      <div class="title">河北彩花</div>
+      <div class="subtitle">かわきた　さいか</div>
+      <div class="desc">E</div>
+    </div>
+  </a>
+
+  <a href="kira-kira.html" class="card"
+     data-search="輝星きら　きらきら C">
+    <img src="images/kira-kira.jpg" alt="">
+    <div class="text">
+      <div class="title">輝星きら</div>
+      <div class="subtitle">きら　きら</div>
+      <div class="desc">C</div>
+    </div>
+  </a>
+
+  <a href="kitaoka-karin.html" class="card"
+     data-search="北岡果林　きたおかかりん D">
+    <img src="images/kitaoka-karin.jpg" alt="">
+    <div class="text">
+      <div class="title">北岡果林</div>
+      <div class="subtitle">きたおか　かりん</div>
+      <div class="desc">D</div>
+    </div>
+  </a>
+
+  <a href="kodama-nanami.html" class="card"
+     data-search="兒玉七海　こだまななみ F">
+    <img src="images/kodama-nanami.jpg" alt="">
+    <div class="text">
+      <div class="title">兒玉七海</div>
+      <div class="subtitle">こだま　ななみ</div>
+      <div class="desc">F</div>
+    </div>
+  </a>
+
+  <a href="kojima-miko.html" class="card"
+     data-search="小島みこ　こじまみこ B">
+    <img src="images/kojima-miko.jpg" alt="">
+    <div class="text">
+      <div class="title">小島みこ</div>
+      <div class="subtitle">こじま　みこ</div>
+      <div class="desc">B</div>
+    </div>
+  </a>
+
+  <a href="kominato-yotsuha.html" class="card"
+     data-search="小湊よつ葉　こみなとよつは C">
+    <img src="images/kominato-yotsuha.jpg" alt="">
+    <div class="text">
+      <div class="title">小湊よつ葉</div>
+      <div class="subtitle">こみなと　よつは</div>
+      <div class="desc">C</div>
+    </div>
+  </a>
+
+  <a href="kosaka-nanaka.html" class="card"
+     data-search="小坂七香　藤田智美 椿ももこさかななか F">
+    <img src="images/kosaka-nanaka.jpg" alt="">
+    <div class="text">
+      <div class="title">小坂七香</div>
+      <div class="subtitle">こさか　ななか</div>
+      <div class="desc">F</div>
+    </div>
+  </a>
+
+  <a href="kudou-rara.html" class="card"
+     data-search="工藤ララ　くどうらら C">
+    <img src="images/kudou-rara.jpg" alt="">
+    <div class="text">
+      <div class="title">工藤ララ</div>
+      <div class="subtitle">くどう　らら</div>
+      <div class="desc">C</div>
+    </div>
+  </a>
+
+  <a href="kuramoto-sumire.html" class="card"
+     data-search="倉本すみれ　くらもとすみれ C">
+    <img src="images/kuramoto-sumire.jpg" alt="">
+    <div class="text">
+      <div class="title">倉本すみれ</div>
+      <div class="subtitle">くらもと　すみれ</div>
+      <div class="desc">C</div>
+    </div>
+  </a>
+
+  <a href="maki-izuna.html" class="card"
+     data-search="槙いずな　まきいずな E">
+    <img src="images/maki-izuna.jpg" alt="">
+    <div class="text">
+      <div class="title">槙いずな</div>
+      <div class="subtitle">まき　いずな</div>
+      <div class="desc">E</div>
+    </div>
+  </a>
+
+  <a href="makino-miona.html" class="card"
+     data-search="牧野みおな　まきのみおな カップ">
+    <img src="images/makino-miona.jpg" alt="">
+    <div class="text">
+      <div class="title">牧野みおな</div>
+      <div class="subtitle">まきの　みおな</div>
+      <div class="desc">説明</div>
+    </div>
+  </a>
+
+  <a href="matsui-hinako.html" class="card"
+     data-search="松井日奈子　このめ　浅水紗香　まついひなこ E">
+    <img src="images/matsui-hinako.jpg" alt="">
+    <div class="text">
+      <div class="title">松井日奈子</div>
+      <div class="subtitle">まつい　ひなこ</div>
+      <div class="desc">E</div>
+    </div>
+  </a>
+
+  <a href="matsumoto-ichika.html" class="card"
+     data-search="松本いちか　まつもといちか A B">
+    <img src="images/matsumoto-ichika.jpg" alt="">
+    <div class="text">
+      <div class="title">松本いちか</div>
+      <div class="subtitle">まつもと　いちか</div>
+      <div class="desc">A→B</div>
+    </div>
+  </a>
+
+  <a href="miho-nana.html" class="card"
+     data-search="未歩なな　みほなな D">
+    <img src="images/miho-nana.jpg" alt="">
+    <div class="text">
+      <div class="title">未歩なな</div>
+      <div class="subtitle">みほ　なな</div>
+      <div class="desc">D</div>
+    </div>
+  </a>
+
+  <a href="minaduki-hikaru.html" class="card"
+     data-search="皆月ひかる　ひかる 高橋未来　佐咲まなみ　菜奈　月野ひかる　さとうももか　みなづき　ひかる B">
+    <img src="images/minaduki-hikaru.jpg" alt="">
+    <div class="text">
+      <div class="title">皆月ひかる</div>
+      <div class="subtitle">みなづき　ひかる</div>
+      <div class="desc">B</div>
+    </div>
+  </a>
+
+  <a href="minami-hinano.html" class="card"
+     data-search="南日菜乃　みなみひなの E">
+    <img src="images/minami-hinano.jpg" alt="">
+    <div class="text">
+      <div class="title">南日菜乃</div>
+      <div class="subtitle">みなみ　ひなの</div>
+      <div class="desc">E</div>
+    </div>
+  </a>
+
+  <a href="minamo.html" class="card"
+     data-search="MINAMO　minamo　みなも F">
+    <img src="images/minamo.jpg" alt="">
+    <div class="text">
+      <div class="title">MINAMO</div>
+      <div class="subtitle">みなも</div>
+      <div class="desc">F</div>
+    </div>
+  </a>
+
+  <a href="minase-akari.html" class="card"
+     data-search="皆瀬あかり　みなせあかり D">
+    <img src="images/minase-akari.jpg" alt="">
+    <div class="text">
+      <div class="title">皆瀬あかり</div>
+      <div class="subtitle">みなせ　あかり</div>
+      <div class="desc">D</div>
+    </div>
+  </a>
+
+
+  <a href="misumi-rei.html" class="card"
+     data-search="三澄玲衣　みすみれい F">
+    <img src="images/misumi-rei.jpg" alt="">
+    <div class="text">
+      <div class="title">三澄玲衣</div>
+      <div class="subtitle">みすみ　れい</div>
+      <div class="desc">F</div>
+    </div>
+  </a>
+
+  <a href="miura-sakura.html" class="card"
+     data-search="水卜さくら　みうらさくら G">
+    <img src="images/miura-sakura.jpg" alt="">
+    <div class="text">
+      <div class="title">水卜さくら</div>
+      <div class="subtitle">みうら　さくら</div>
+      <div class="desc">G</div>
+    </div>
+  </a>
+
+  <a href="miyashita-rena.html" class="card"
+     data-search="宮下玲奈　みやしたれな D">
+    <img src="images/miyashita-rena.jpg" alt="">
+    <div class="text">
+      <div class="title">宮下玲奈</div>
+      <div class="subtitle">みやした　れな</div>
+      <div class="desc">D</div>
+    </div>
+  </a>
+
+  <a href="mochiduki-tsubomi.html" class="card"
+     data-search="望月つぼみ　もちづきつぼみ E">
+    <img src="images/mochiduki-tsubomi.jpg" alt="">
+    <div class="text">
+      <div class="title">望月つぼみ</div>
+      <div class="subtitle">もちづき　つぼみ</div>
+      <div class="desc">E</div>
+    </div>
+  </a>
+
+  <a href="momota-kouki.html" class="card"
+     data-search="百田光稀　百田光希　ももたみつき J">
+    <img src="images/momota-kouki.jpg" alt="">
+    <div class="text">
+      <div class="title">百田光稀</div>
+      <div class="subtitle">ももた　みつき</div>
+      <div class="desc">J</div>
+    </div>
+  </a>
+
+  <a href="monami-suzu.html" class="card"
+     data-search="もなみ鈴　もなみすず C">
+    <img src="images/monami-suzu.jpg" alt="">
+    <div class="text">
+      <div class="title">もなみ鈴</div>
+      <div class="subtitle">もなみ　すず</div>
+      <div class="desc">C</div>
+    </div>
+  </a>
+
+  <a href="morikawa-tamao.html" class="card"
+     data-search="森川玉緒　もりかわたまお C">
+    <img src="images/morikawa-tamao.jpg" alt="">
+    <div class="text">
+      <div class="title">森川玉緒</div>
+      <div class="subtitle">もりかわ　たまお</div>
+      <div class="desc">C</div>
+    </div>
+  </a>
+
+  <a href="nagisa-airi.html" class="card"
+     data-search="渚あいり　なぎさあいり D">
+    <img src="images/nagisa-airi.jpg" alt="">
+    <div class="text">
+      <div class="title">渚あいり</div>
+      <div class="subtitle">なぎさ　あいり</div>
+      <div class="desc">D</div>
+    </div>
+  </a>
+
+  <a href="nagisa-mitsuki.html" class="card"
+     data-search="渚みつき　池田亜香里　なぎさみつき B">
+    <img src="images/nagisa-mitsuki.jpg" alt="">
+    <div class="text">
+      <div class="title">渚みつき</div>
+      <div class="subtitle">なぎさ　みつき</div>
+      <div class="desc">B</div>
+    </div>
+  </a>
+
+  <a href="nanasawa-mia.html" class="card"
+     data-search="七沢みあ　ななさわみあ C">
+    <img src="images/nanasawa-mia.jpg" alt="">
+    <div class="text">
+      <div class="title">七沢みあ</div>
+      <div class="subtitle">ななさわ　みあ</div>
+      <div class="desc">C</div>
+    </div>
+  </a>
+
+  <a href="nonose-ai.html" class="card"
+     data-search="乃々瀬あい　ののせあい C">
+    <img src="images/nonose-ai.jpg" alt="">
+    <div class="text">
+      <div class="title">乃々瀬あい</div>
+      <div class="subtitle">ののせ　あい</div>
+      <div class="desc">C</div>
+    </div>
+  </a>
+
+  <a href="nozomi-kanae.html" class="card"
+     data-search="望実かなえ　のぞみかなえ B">
+    <img src="images/nozomi-kanae.jpg" alt="">
+    <div class="text">
+      <div class="title">望実かなえ</div>
+      <div class="subtitle">のぞみ　かなえ</div>
+      <div class="desc">B</div>
+    </div>
+  </a>
+
+  <a href="ohtori-miyu.html" class="card"
+     data-search="鳳みゆ　沢北みなみ　川北メイサ　おおとりみゆ E">
+    <img src="images/ohtori-miyu.jpg" alt="">
+    <div class="text">
+      <div class="title">鳳みゆ</div>
+      <div class="subtitle">おおとり　みゆ</div>
+      <div class="desc">E</div>
+    </div>
+  </a>
+
+  <a href="oka-erina.html" class="card"
+     data-search="丘えりな　片岡絵里　美谷あかね　葵ひろか　おかえりな A">
+    <img src="images/oka-erina.jpg" alt="">
+    <div class="text">
+      <div class="title">丘えりな</div>
+      <div class="subtitle">おか　えりな</div>
+      <div class="desc">A</div>
+    </div>
+  </a>
+
+  <a href="ono-rikka.html" class="card"
+     data-search="小野六花　おのりっか F">
+    <img src="images/ono-rikka.jpg" alt="">
+    <div class="text">
+      <div class="title">小野六花</div>
+      <div class="subtitle">おの　りっか</div>
+      <div class="desc">F</div>
+    </div>
+  </a>
+
+  <a href="saisai-itsuki.html" class="card"
+     data-search="齋齋いつき　さいさいいつき カップ">
+    <img src="images/saisai-itsuki.jpg" alt="">
+    <div class="text">
+      <div class="title">齋齋いつき</div>
+      <div class="subtitle">さいさい　いつき</div>
+      <div class="desc">説明</div>
+    </div>
+  </a>
+
+  <a href="sakai-rino.html" class="card"
+     data-search="酒井莉乃　さかいりの D E">
+    <img src="images/sakai-rino.jpg" alt="">
+    <div class="text">
+      <div class="title">酒井莉乃</div>
+      <div class="subtitle">さかい　りの</div>
+      <div class="desc">DorE</div>
+    </div>
+  </a>
+
+  <a href="sakurano-rino.html" class="card"
+     data-search="桜乃りの　さくらのりの E">
+    <img src="images/sakurano-rino.jpg" alt="">
+    <div class="text">
+      <div class="title">桜乃りの</div>
+      <div class="subtitle">さくらの　りの</div>
+      <div class="desc">E</div>
+    </div>
+  </a>
+
+  <a href="satake-kaho.html" class="card"
+     data-search="佐竹夏帆　さたけかほ カップ">
+    <img src="images/satake-kaho.jpg" alt="">
+    <div class="text">
+      <div class="title">佐竹夏帆</div>
+      <div class="subtitle">さたけ　かほ</div>
+      <div class="desc">説明</div>
+    </div>
+  </a>
+
+  <a href="satsuki-ena.html" class="card"
+     data-search="沙月恵奈　さつきえな F">
+    <img src="images/satsuki-ena.jpg" alt="">
+    <div class="text">
+      <div class="title">沙月恵奈</div>
+      <div class="subtitle">さつき　えな</div>
+      <div class="desc">F</div>
+    </div>
+  </a>
+
+  <a href="seto-kanna.html" class="card"
+     data-search="瀬戸環奈　せとかんな J">
+    <img src="images/seto-kanna.jpg" alt="">
+    <div class="text">
+      <div class="title">瀬戸環奈</div>
+      <div class="subtitle">せと　かんな</div>
+      <div class="desc">J</div>
+    </div>
+  </a>
+
+  <a href="shiraishi-momo.html" class="card"
+     data-search="白石もも　しらいしもも C">
+    <img src="images/shiraishi-momo.jpg" alt="">
+    <div class="text">
+      <div class="title">白石もも</div>
+      <div class="subtitle">しらいし　もも</div>
+      <div class="desc">C</div>
+    </div>
+  </a>
+
+  <a href="shirakami-emika.html" class="card"
+     data-search="白上咲花　しらかみえみか C">
+    <img src="images/shirakami-emika.jpg" alt="">
+    <div class="text">
+      <div class="title">白上咲花</div>
+      <div class="subtitle">しらかみ　えみか</div>
+      <div class="desc">C</div>
+    </div>
+  </a>
+
+  <a href="shizuka.html" class="card"
+     data-search="静河　しずか D">
+    <img src="images/shizuka.jpg" alt="">
+    <div class="text">
+      <div class="title">静河</div>
+      <div class="subtitle">しずか</div>
+      <div class="desc">D</div>
+    </div>
+  </a>
+
+  <a href="shizuki-koharu.html" class="card"
+     data-search="雫月心桜　しづきこはる C">
+    <img src="images/shizuki-koharu.jpg" alt="">
+    <div class="text">
+      <div class="title">雫月心桜</div>
+      <div class="subtitle">しづき　こはる</div>
+      <div class="desc">C</div>
+    </div>
+  </a>
+
+  <a href="suzumori-remu.html" class="card"
+     data-search="涼森れむ　すずもりれむ D">
+    <img src="images/suzumori-remu.jpg" alt="">
+    <div class="text">
+      <div class="title">涼森れむ</div>
+      <div class="subtitle">すずもり　れむ</div>
+      <div class="desc">D</div>
+    </div>
+  </a>
+
+  <a href="tenma-yui.html" class="card"
+     data-search="天馬ゆい　てんまゆい D">
+    <img src="images/tenma-yui.jpg" alt="">
+    <div class="text">
+      <div class="title">天馬ゆい</div>
+      <div class="subtitle">てんま　ゆい</div>
+      <div class="desc">D</div>
+    </div>
+  </a>
+
+  <a href="tokita-ami.html" class="card"
+     data-search="時田亜美　ときたあみ D">
+    <img src="images/tokita-ami.jpg" alt="">
+    <div class="text">
+      <div class="title">時田亜美</div>
+      <div class="subtitle">ときた　あみ</div>
+      <div class="desc">D</div>
+    </div>
+  </a>
+
+  <a href="tsukimoto-misaki.html" class="card"
+     data-search="月本海咲　つきもとみさき E">
+    <img src="images/tsukimoto-misaki.jpg" alt="">
+    <div class="text">
+      <div class="title">月本海咲</div>
+      <div class="subtitle">つきもと　みさき</div>
+      <div class="desc">E</div>
+    </div>
+  </a>
+
+  <a href="tsukino-runa.html" class="card"
+     data-search="月乃ルナ　つきのるな C">
+    <img src="images/tsukino-runa.jpg" alt="">
+    <div class="text">
+      <div class="title">月乃ルナ</div>
+      <div class="subtitle">つきの　るな</div>
+      <div class="desc">C</div>
+    </div>
+  </a>
+
+  <a href="tsumugi-yura.html" class="card"
+     data-search="紬希ゆら　つむぎゆら C">
+    <img src="images/tsumugi-yura.jpg" alt="">
+    <div class="text">
+      <div class="title">紬希ゆら</div>
+      <div class="subtitle">つむぎ　ゆら</div>
+      <div class="desc">C</div>
+    </div>
+  </a>
+
+  <a href="yagi-nana.html" class="card"
+     data-search="八木奈々　やぎなな E">
+    <img src="images/yagi-nana.jpg" alt="">
+    <div class="text">
+      <div class="title">八木奈々</div>
+      <div class="subtitle">やぎ　なな</div>
+      <div class="desc">E</div>
+    </div>
+  </a>
+
+  <a href="yatsugake-umi.html" class="card"
+     data-search="八掛うみ　やつがけうみ A">
+    <img src="images/yatsugake-umi.jpg" alt="">
+    <div class="text">
+      <div class="title">八掛うみ</div>
+      <div class="subtitle">やつがけ　うみ</div>
+      <div class="desc">A</div>
+    </div>
+  </a>
+
+  <a href="yokomiya-nanami.html" class="card"
+     data-search="横宮七海　よこみやななみ E">
+    <img src="images/yokomiya-nanami.jpg" alt="">
+    <div class="text">
+      <div class="title">横宮七海</div>
+      <div class="subtitle">よこみや　ななみ</div>
+      <div class="desc">E</div>
+    </div>
+  </a>
+
+  <a href="yoshitaka-nene.html" class="card"
+     data-search="吉高寧々　よしたかねね C">
+    <img src="images/yoshitaka-nene.jpg" alt="">
+    <div class="text">
+      <div class="title">吉高寧々</div>
+      <div class="subtitle">よしたか　ねね</div>
+      <div class="desc">C</div>
+    </div>
+  </a>
+
+  <a href="yura-kana.html" class="card"
+     data-search="由良かな　ゆらかな B">
+    <img src="images/yura-kana.jpg" alt="">
+    <div class="text">
+      <div class="title">由良かな</div>
+      <div class="subtitle">ゆら　かな</div>
+      <div class="desc">B</div>
+    </div>
+  </a>
+
+  <a href="zenba-mami.html" class="card"
+     data-search="善場まみ　茉城まみ ぜんばまみ G">
+    <img src="images/zenba-mami.jpg" alt="">
+    <div class="text">
+      <div class="title">善場まみ</div>
+      <div class="subtitle">ぜんば　まみ</div>
+      <div class="desc">G</div>
+    </div>
+  </a>
+
+
+
+
+
+<!--カード初期設定
+
+  <a href="名前.html" class="card"
+     data-search="名前　なまえ カップ">
+    <img src="images/名前.jpg" alt="">
+    <div class="text">
+      <div class="title">名前</div>
+      <div class="subtitle">なまえ</div>
+      <div class="desc">説明</div>
+    </div>
+  </a>
+
+-->
+
+
+
+
+
+</div>
+
+<!-- 検索用JavaScript -->
+<script>
+function filterCards() {
+  const keyword = document
+    .getElementById("searchInput")
+    .value
+    .toLowerCase();
+
+  document.querySelectorAll(".card").forEach(card => {
+    const text = (card.dataset.search || "").toLowerCase();
+    card.style.display = text.includes(keyword) ? "" : "none";
+  });
+}
+</script>
+
+</body>
+</html>
